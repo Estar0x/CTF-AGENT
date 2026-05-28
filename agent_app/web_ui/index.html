@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CTF Agent Demo UI</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Classroom Demo</p>
+        <h1>CTF Web Agent 展示台</h1>
+        <p class="hero-text">输入题目链接和少量提示，观察 Agent 的结构化决策过程、工具执行轨迹与最终中文报告。</p>
+      </div>
+    </header>
+
+    <section class="control-panel card">
+      <form id="run-form">
+        <label class="field field-url">
+          <span>目标链接</span>
+          <input id="target-url" name="target_url" type="url" placeholder="https://challenge.ctf.show/" required>
+        </label>
+        <label class="field field-hints">
+          <span>提示词</span>
+          <textarea id="target-hints" name="hints" rows="3" placeholder="每行一条，可选。例如：疑似 SQL 注入 / 前端较复杂"></textarea>
+        </label>
+        <div class="field-actions-row">
+          <label class="toggle">
+            <input id="insecure-toggle" name="insecure" type="checkbox" checked>
+            <span>忽略目标 TLS 证书</span>
+          </label>
+        </div>
+        <div class="actions">
+          <button id="run-submit" type="submit">启动 Agent</button>
+          <p id="run-feedback">等待新的演示任务。</p>
+        </div>
+      </form>
+    </section>
+
+    <main class="workspace">
+      <aside class="column column-runs card">
+        <div class="panel-head">
+          <h2>最近运行</h2>
+          <button id="refresh-runs" type="button">刷新</button>
+        </div>
+        <div id="run-list" class="run-list"></div>
+      </aside>
+
+      <section class="column column-timeline card">
+        <div class="panel-head">
+          <div>
+            <h2>过程时间线</h2>
+            <p id="active-run-label" class="panel-subtitle">尚未选择运行</p>
+          </div>
+          <div id="run-stats" class="stats"></div>
+        </div>
+        <div id="active-event" class="active-event empty-state">当前没有活动事件。</div>
+        <div id="timeline" class="timeline empty-state">启动一次运行后，这里会显示 Agent 的结构化过程。</div>
+      </section>
+
+      <aside class="column column-report card">
+        <div class="panel-head">
+          <div>
+            <h2>最终报告</h2>
+            <p class="panel-subtitle">自动生成中文总结与利用结论</p>
+          </div>
+        </div>
+        <div class="report-scroll">
+          <div id="result-summary" class="result-summary empty-state">等待运行结果。</div>
+          <article id="report-body" class="report-body empty-state">报告生成后会显示在这里。</article>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

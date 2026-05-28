@@ -1,0 +1,1 @@
+"""CTF Web agent package."""

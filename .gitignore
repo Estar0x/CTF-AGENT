@@ -1,0 +1,73 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.csr
+*.token
+secrets.*
+
+# Local Codex / agent workspace state
+/.codex
+/.agents/
+
+# Agent run outputs and potentially sensitive evidence
+/outputs/
+**/protocol_debug/
+**/artifacts/
+
+# Local report drafts and notes
+/report.md
+/comment.md
+
+# Python cache, virtualenvs, and build output
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+.tox/
+.nox/
+.venv/
+venv/
+env/
+.conda/
+build/
+dist/
+*.egg-info/
+
+# Frontend / Slidev dependencies and generated files
+node_modules/
+**/node_modules/
+ctf-agent/dist/
+ctf-agent/.vite-inspect/
+ctf-agent/.remote-assets/
+ctf-agent/components.d.ts
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Local npm configuration may contain auth tokens
+**/.npmrc
+
+# Third-party security tool checkouts. Prefer install scripts or git submodules.
+/vendor/sqlmap/
+/vendor/dirsearch/
+
+# Editor, OS, and temporary files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
